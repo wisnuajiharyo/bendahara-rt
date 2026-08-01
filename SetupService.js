@@ -17,13 +17,14 @@ class SetupService {
     }
 
     sheet.appendRow([
-      "ID",
-      "DATE",
-      "TYPE",
-      "CATEGORY",
-      "AMOUNT",
-      "DESCRIPTION",
-      "CREATED_AT"
+        "ID",
+        "DATE",
+        "TYPE",
+        "CATEGORY",
+        "DESCRIPTION",
+        "AMOUNT",
+        "BALANCE",
+        "CREATED_AT"
     ]);
 
     sheet.setFrozenRows(1);
