@@ -1,0 +1,11 @@
+const CONFIG = {
+
+  SPREADSHEET_ID: "1bqEF3WBty74vnESVZclmh9SzHcMywUpnrXahBQywWtA",
+
+  SHEETS: {
+
+    TRANSACTIONS: "TRANSACTIONS"
+
+  }
+
+};
