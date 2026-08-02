@@ -47,6 +47,24 @@ function getTransactions() {
 
 }
 
+function seedTransactionTypes() {
+
+  TransactionTypeService.seed();
+
+}
+
+function getTransactionTypes(type) {
+
+  return TransactionTypeService.getByType(type);
+
+}
+
+function addTransactionType(type, name){
+
+  return TransactionTypeService.add(type, name);
+
+}
+
 function testSave(){
 
   const balance = TransactionService.save({
@@ -82,5 +100,13 @@ function testApiGetTransactions() {
   Logger.log(result);
 
   return result;
+
+}
+
+function testGetTransactionTypes() {
+
+  const result = getTransactionTypes(TRANSACTION_TYPE.IN);
+
+  Logger.log(result);
 
 }

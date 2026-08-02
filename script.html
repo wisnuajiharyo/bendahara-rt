@@ -31,6 +31,22 @@ const API = {
 
     },
 
+    getTransactionTypes(type, success){
+
+        google.script.run
+            .withSuccessHandler(success)
+            .getTransactionTypes(type);
+
+    },
+
+    addTransactionType(type, name, success){
+
+        google.script.run
+            .withSuccessHandler(success)
+            .addTransactionType(type, name);
+
+    },
+
 };
 
 document.addEventListener("DOMContentLoaded", init);
@@ -46,6 +62,11 @@ function init(){
 
     loadBalance();
     loadTransactions();
+    loadTransactionTypes();
+
+    document
+        .getElementById("type")
+        .addEventListener("change", loadTransactionTypes);
 
 }
 
@@ -64,6 +85,58 @@ function loadTransactions(){
         console.log("VALUE:", result);
 
         renderTransactions(result);
+
+    });
+
+}
+
+function loadTransactionTypes(){
+
+    const type = document.getElementById("type").value;
+
+    API.getTransactionTypes(type, function(result){
+
+        const select = document.getElementById("category");
+
+        select.innerHTML = "";
+
+        result.forEach(item => {
+
+            const option = document.createElement("option");
+
+            option.value = item.name;
+
+            option.textContent = item.name;
+
+            select.appendChild(option);
+
+        });
+
+    });
+
+}
+
+function quickAddTransactionType(){
+
+    const type = document.getElementById("type").value;
+
+    const name = prompt("Nama jenis transaksi baru:");
+
+    if(!name){
+
+        return;
+
+    }
+
+    API.addTransactionType(type, name, function(savedName){
+
+        loadTransactionTypes();
+
+        setTimeout(function(){
+
+            document.getElementById("category").value = savedName;
+
+        }, 300);
 
     });
 
@@ -97,7 +170,9 @@ function renderTransactions(transactions){
             <tr>
                 <th>No</th>
                 <th>Tanggal</th>
+                <th>Jenis</th>
                 <th>Kategori</th>
+                <th>Keterangan</th>
                 <th>Nominal</th>
                 <th>Saldo</th>
             </tr>
@@ -107,11 +182,21 @@ function renderTransactions(transactions){
 
         html += `
             <tr>
+
                 <td>${index + 1}</td>
+
                 <td>${t.date}</td>
+
+                <td>${t.type === "IN" ? "Pemasukan" : "Pengeluaran"}</td>
+
                 <td>${t.category}</td>
+
+                <td>${t.description}</td>
+
                 <td>${t.type === "IN" ? "+" : "-"} Rp ${Number(t.amount).toLocaleString("id-ID")}</td>
+
                 <td>Rp ${Number(t.balance).toLocaleString("id-ID")}</td>
+
             </tr>
         `;
 
@@ -145,6 +230,22 @@ function saveTransaction(e){
             document.getElementById("description").value
 
     };
+
+    if (!data.category.trim()) {
+
+        alert("Kategori wajib diisi.");
+
+        return;
+
+    }
+
+    if (data.amount <= 0 || isNaN(data.amount)) {
+
+        alert("Nominal harus lebih dari 0.");
+
+        return;
+
+    }
 
     API.saveTransaction(
 
