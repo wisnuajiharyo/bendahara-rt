@@ -1,11 +1,40 @@
 const CONFIG = {
 
-  SPREADSHEET_ID: "1bqEF3WBty74vnESVZclmh9SzHcMywUpnrXahBQywWtA",
+  SPREADSHEET_ID: "1bqEF3WBty74vnESVZclmh9SzHcMywUpnrXahBQywWtA"
 
-  SHEETS: {
+};
 
-    TRANSACTIONS: "TRANSACTIONS"
+const SHEET = {
 
-  }
+  TRANSACTIONS: "TRANSACTIONS"
+
+};
+
+const TRANSACTION_TYPE = {
+
+  IN: "IN",
+
+  OUT: "OUT"
+
+};
+
+const CATEGORY = {
+
+  IN: [
+    "Kas",
+    "Jimpitan",
+    "Bunga Angsuran",
+    "Donasi",
+    "Sewa",
+    "Lainnya"
+  ],
+
+  OUT: [
+    "Top Arisan",
+    "Operasional",
+    "Pembelian",
+    "Bantuan",
+    "Lainnya"
+  ]
 
 };

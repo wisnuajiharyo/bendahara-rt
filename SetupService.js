@@ -4,11 +4,11 @@ class SetupService {
 
     const ss = SpreadsheetService.getSpreadsheet();
 
-    let sheet = ss.getSheetByName(CONFIG.SHEETS.TRANSACTIONS);
+    let sheet = ss.getSheetByName(SHEET.TRANSACTIONS);
 
     if (!sheet) {
 
-      sheet = ss.insertSheet(CONFIG.SHEETS.TRANSACTIONS);
+      sheet = ss.insertSheet(SHEET.TRANSACTIONS);
 
     } else {
 

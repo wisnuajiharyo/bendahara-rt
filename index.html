@@ -12,13 +12,81 @@
 
 <body>
 
-    <div id="app">
+    <h1>Bendahara RT</h1>
 
-        <h1>Bendahara RT</h1>
+        <h2 id="balance">Rp 0</h2>
 
-        <p>v0.1.0 Alpha</p>
+        <hr>
 
-    </div>
+        <form id="transactionForm">
+
+            <label>Tanggal</label><br>
+
+            <input
+                type="date"
+                id="date"
+                required
+            >
+
+            <br><br>
+
+            <label>Jenis</label><br>
+
+            <select id="type">
+
+                <option value="IN">Pemasukan</option>
+
+                <option value="OUT">Pengeluaran</option>
+
+            </select>
+
+            <br><br>
+
+            <label>Kategori</label><br>
+
+            <input
+                id="category"
+                placeholder="Kas"
+                required
+            >
+
+            <br><br>
+
+            <label>Nominal</label><br>
+
+            <input
+                id="amount"
+                type="number"
+                required
+            >
+
+            <br><br>
+
+            <label>Keterangan</label><br>
+
+            <input
+                id="description"
+            >
+
+            <br><br>
+
+            <button>
+
+                Simpan
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h3>Riwayat Transaksi</h3>
+
+        <div id="transactionList">
+
+            Belum ada transaksi.
+
+        </div>
 
     <?!= include("script"); ?>
 

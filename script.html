@@ -1,5 +1,177 @@
 <script>
 
-console.log("Bendahara RT Loaded");
+const API = {
+
+    getCurrentBalance(success){
+
+        google.script.run
+            .withSuccessHandler(success)
+            .getCurrentBalance();
+
+    },
+
+    saveTransaction(data, success){
+
+        google.script.run
+            .withSuccessHandler(success)
+            .saveTransaction(data);
+
+    },
+
+    getTransactions(success){
+
+        google.script.run
+            .withSuccessHandler(success)
+            .withFailureHandler(function(err){
+
+                console.error("Apps Script Error:", err);
+
+            })
+            .getTransactions();
+
+    },
+
+};
+
+document.addEventListener("DOMContentLoaded", init);
+
+function init(){
+
+    document.getElementById("date").value =
+        new Date().toISOString().split("T")[0];
+
+    document
+        .getElementById("transactionForm")
+        .addEventListener("submit", saveTransaction);
+
+    loadBalance();
+    loadTransactions();
+
+}
+
+function loadBalance(){
+
+    API.getCurrentBalance(renderBalance);
+
+}
+
+function loadTransactions(){
+
+    API.getTransactions(function(result){
+
+        console.log("TYPE:", typeof result);
+        console.log("IS ARRAY:", Array.isArray(result));
+        console.log("VALUE:", result);
+
+        renderTransactions(result);
+
+    });
+
+}
+
+function renderBalance(balance){
+
+    document
+        .getElementById("balance")
+        .innerText =
+        "Rp " +
+        Number(balance)
+        .toLocaleString("id-ID");
+
+}
+
+function renderTransactions(transactions){
+
+    const container = document.getElementById("transactionList");
+
+    if(!transactions || transactions.length === 0){
+
+        container.innerHTML = "Belum ada transaksi.";
+
+        return;
+
+    }
+
+    let html = `
+        <table border="1" cellpadding="8" cellspacing="0" width="100%">
+            <tr>
+                <th>No</th>
+                <th>Tanggal</th>
+                <th>Kategori</th>
+                <th>Nominal</th>
+                <th>Saldo</th>
+            </tr>
+    `;
+
+    transactions.forEach((t, index) => {
+
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${t.date}</td>
+                <td>${t.category}</td>
+                <td>${t.type === "IN" ? "+" : "-"} Rp ${Number(t.amount).toLocaleString("id-ID")}</td>
+                <td>Rp ${Number(t.balance).toLocaleString("id-ID")}</td>
+            </tr>
+        `;
+
+    });
+
+    html += "</table>";
+
+    container.innerHTML = html;
+
+}
+
+function saveTransaction(e){
+
+    e.preventDefault();
+
+    const data = {
+
+        date:
+            document.getElementById("date").value,
+
+        type:
+            document.getElementById("type").value,
+
+        category:
+            document.getElementById("category").value,
+
+        amount:
+            Number(document.getElementById("amount").value),
+
+        description:
+            document.getElementById("description").value
+
+    };
+
+    API.saveTransaction(
+
+        data,
+
+        function(balance){
+
+            renderBalance(balance);
+            loadTransactions();
+
+            document
+                .getElementById("transactionForm")
+                .reset();
+
+            document
+                .getElementById("date")
+                .value =
+                new Date()
+                .toISOString()
+                .split("T")[0];
+
+            alert("Transaksi berhasil disimpan.");
+
+        }
+
+    );
+
+}
 
 </script>
