@@ -1,5 +1,15 @@
 <script>
 
+const AppState = {
+
+    transactionTypes: [],
+
+    transactions: [],
+
+    currentBalance: 0
+
+};
+
 const API = {
 
     getCurrentBalance(success){
@@ -31,19 +41,19 @@ const API = {
 
     },
 
-    getTransactionTypes(type, success){
-
-        google.script.run
-            .withSuccessHandler(success)
-            .getTransactionTypes(type);
-
-    },
-
     addTransactionType(type, name, success){
 
         google.script.run
             .withSuccessHandler(success)
             .addTransactionType(type, name);
+
+    },
+
+    getAllTransactionTypes(success){
+
+        google.script.run
+            .withSuccessHandler(success)
+            .getAllTransactionTypes();
 
     },
 
@@ -62,7 +72,13 @@ function init(){
 
     loadBalance();
     loadTransactions();
-    loadTransactionTypes();
+    API.getAllTransactionTypes(function(result){
+
+        transactionTypes = result;
+
+        loadTransactionTypes();
+
+    });
 
     document
         .getElementById("type")
@@ -90,29 +106,32 @@ function loadTransactions(){
 
 }
 
-function loadTransactionTypes(){
+function loadTransactionTypes(selectedName = null){
 
     const type = document.getElementById("type").value;
 
-    API.getTransactionTypes(type, function(result){
+    const select = document.getElementById("category");
 
-        const select = document.getElementById("category");
+    select.innerHTML = "";
 
-        select.innerHTML = "";
-
-        result.forEach(item => {
+    transactionTypes
+        .filter(item => item.type === type)
+        .forEach(item => {
 
             const option = document.createElement("option");
 
             option.value = item.name;
-
             option.textContent = item.name;
+
+            if(selectedName && selectedName === item.name){
+
+                option.selected = true;
+
+            }
 
             select.appendChild(option);
 
         });
-
-    });
 
 }
 
@@ -128,15 +147,11 @@ function quickAddTransactionType(){
 
     }
 
-    API.addTransactionType(type, name, function(savedName){
+    API.addTransactionType(type, name, function(newType){
 
-        loadTransactionTypes();
+        transactionTypes.push(newType);
 
-        setTimeout(function(){
-
-            document.getElementById("category").value = savedName;
-
-        }, 300);
+        loadTransactionTypes(newType.name);
 
     });
 

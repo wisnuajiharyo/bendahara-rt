@@ -65,6 +65,12 @@ function addTransactionType(type, name){
 
 }
 
+function getAllTransactionTypes() {
+
+    return TransactionTypeService.getAll();
+
+}
+
 function testSave(){
 
   const balance = TransactionService.save({

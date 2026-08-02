@@ -70,22 +70,69 @@ class TransactionTypeService {
             String(values[i][2]).trim().toLowerCase() === normalized
             ) {
 
-            return values[i][2];
+            return {
+
+                id: values[i][0],
+
+                type: values[i][1],
+
+                name: values[i][2]
+
+            };
 
             }
 
         }
 
+        const transactionType = {
+
+            id: Utilities.getUuid(),
+
+            type: type,
+
+            name: name.trim()
+
+        };
+
         sheet.appendRow([
-            Utilities.getUuid(),
-            type,
-            name.trim(),
+
+            transactionType.id,
+
+            transactionType.type,
+
+            transactionType.name,
+
             true,
+
             new Date()
+
         ]);
 
-        return name.trim();
+        return transactionType;
 
         }
+    
+    static getAll() {
+
+        const sheet = this.getSheet();
+
+        const values = sheet.getDataRange().getValues();
+
+        if (values.length <= 1) {
+            return [];
+        }
+
+        return values
+            .slice(1)
+            .filter(row => row[3] === true)
+            .map(row => ({
+
+                id: row[0],
+                type: row[1],
+                name: row[2]
+
+            }));
+
+    }
 
 }
